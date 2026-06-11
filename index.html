@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi pengelolaan stok sederhana untuk UMKM">
+  <title>StokKu - Manajemen Stok UMKM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5V21"/></svg>
+        </div>
+        <div>
+          <strong>StokKu</strong>
+          <span>Manajemen UMKM</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="barang">
+          <svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4.5 7.5 7.5 4 7.5-4M12 11.5V21"/></svg>
+          <span>Master Barang</span>
+        </button>
+        <button class="nav-item" data-page="mutasi">
+          <svg viewBox="0 0 24 24"><path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3"/></svg>
+          <span>Mutasi Stok</span>
+        </button>
+        <button class="nav-item" data-page="laporan">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v16H4V5a2 2 0 0 1 2-2Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span>Laporan Stok</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-status" id="connectionStatus">
+          <span class="status-dot"></span>
+          <div><strong>Status API</strong><small>Belum diperiksa</small></div>
+        </div>
+        <p>StokKu v1.0</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Buka menu">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p id="pageSubtitle">Ringkasan kondisi stok usaha Anda</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="current-date" id="currentDate"></span>
+          <button class="icon-button" id="refreshButton" title="Muat ulang data" aria-label="Muat ulang data">
+            <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8"/><path d="M20 3v5h-5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="page-container">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">Pusat Kendali Stok</span>
+              <h2>Selamat datang di StokKu</h2>
+              <p>Pantau persediaan dan aktivitas barang dalam satu tempat.</p>
+            </div>
+            <button class="button button-light" data-go-page="mutasi">Catat Mutasi</button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon blue"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/></svg></div>
+              <div><span>Total Barang</span><strong id="statTotalBarang">0</strong><small>Jenis barang</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon red"><svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 4.6 3.5 17a2 2 0 0 0 1.8 3h13.4a2 2 0 0 0 1.8-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/></svg></div>
+              <div><span>Stok Minim</span><strong id="statStokMinim">0</strong><small>Perlu perhatian</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green"><svg viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></div>
+              <div><span>Barang Masuk</span><strong id="statMasuk">0</strong><small>Bulan ini</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon amber"><svg viewBox="0 0 24 24"><path d="M12 4v16m6-6-6 6-6-6"/></svg></div>
+              <div><span>Barang Terpakai</span><strong id="statPakai">0</strong><small>Bulan ini</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon purple"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></div>
+              <div><span>Barang Rusak</span><strong id="statRusak">0</strong><small>Bulan ini</small></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div><h3>Barang Perlu Perhatian</h3><p>Daftar barang yang mencapai stok minimum</p></div>
+                <button class="text-button" data-go-page="barang">Lihat semua</button>
+              </div>
+              <div class="table-wrap compact-table">
+                <table>
+                  <thead><tr><th>Barang</th><th>Stok</th><th>Minimum</th><th>Status</th></tr></thead>
+                  <tbody id="dashboardLowStock"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel quick-panel">
+              <div class="panel-header"><div><h3>Akses Cepat</h3><p>Kelola stok dengan lebih praktis</p></div></div>
+              <div class="quick-actions">
+                <button data-go-page="barang"><span class="quick-icon blue">+</span><span><strong>Tambah Barang</strong><small>Daftarkan barang baru</small></span></button>
+                <button data-go-page="mutasi"><span class="quick-icon green">↕</span><span><strong>Catat Mutasi</strong><small>Masuk, pakai, atau rusak</small></span></button>
+                <button data-go-page="laporan"><span class="quick-icon purple">▤</span><span><strong>Buka Laporan</strong><small>Lihat rekap stok</small></span></button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="page" id="page-barang">
+          <div class="section-heading">
+            <div><h2>Master Barang</h2><p>Kelola daftar barang dan informasi stok Anda.</p></div>
+            <button class="button button-primary" id="openBarangModal">+ Tambah Barang</button>
+          </div>
+          <article class="panel">
+            <div class="panel-toolbar">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input type="search" id="barangSearch" placeholder="Cari nama atau kategori barang...">
+              </label>
+              <span class="record-count" id="barangCount">0 barang</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>No.</th><th>Nama Barang</th><th>Kategori</th><th>Satuan</th><th>Stok</th><th>Stok Min.</th><th>Harga Jual</th><th>Status</th><th>Aksi</th></tr></thead>
+                <tbody id="barangTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" id="page-mutasi">
+          <div class="section-heading"><div><h2>Mutasi Stok</h2><p>Catat setiap perubahan jumlah stok barang.</p></div></div>
+          <div class="form-layout">
+            <article class="panel form-panel">
+              <div class="panel-header"><div><h3>Form Mutasi Baru</h3><p>Pastikan data yang dimasukkan sudah benar.</p></div></div>
+              <form id="mutasiForm">
+                <div class="form-grid two-cols">
+                  <label class="form-group"><span>Tanggal <b>*</b></span><input type="date" name="tanggal" id="mutasiTanggal" required></label>
+                  <label class="form-group"><span>Jenis Mutasi <b>*</b></span>
+                    <select name="jenis" id="mutasiJenis" required>
+                      <option value="">Pilih jenis mutasi</option><option value="MASUK">MASUK</option><option value="PAKAI">PAKAI</option><option value="RUSAK">RUSAK</option><option value="ADJUSTMENT">ADJUSTMENT</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="form-group"><span>Barang <b>*</b></span><select name="id_barang" id="mutasiBarang" required><option value="">Pilih barang</option></select></label>
+                <label class="form-group"><span>Jumlah / Qty <b>*</b></span><input type="number" name="qty" min="0.01" step="any" placeholder="Contoh: 10" required></label>
+                <label class="form-group"><span>Keterangan</span><textarea name="keterangan" rows="4" placeholder="Tambahkan catatan bila diperlukan..."></textarea></label>
+                <button class="button button-primary button-full" type="submit">Simpan Mutasi</button>
+              </form>
+            </article>
+            <aside class="info-card">
+              <div class="info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg></div>
+              <h3>Panduan Jenis Mutasi</h3>
+              <ul>
+                <li><span class="legend green"></span><div><strong>MASUK</strong><p>Menambah stok barang dari pembelian atau produksi.</p></div></li>
+                <li><span class="legend amber"></span><div><strong>PAKAI</strong><p>Mengurangi stok karena pemakaian atau penjualan.</p></div></li>
+                <li><span class="legend red"></span><div><strong>RUSAK</strong><p>Mengurangi stok karena barang rusak atau kedaluwarsa.</p></div></li>
+                <li><span class="legend purple"></span><div><strong>ADJUSTMENT</strong><p>Penyesuaian stok berdasarkan hasil stok opname.</p></div></li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="page-laporan">
+          <div class="section-heading">
+            <div><h2>Laporan Stok</h2><p>Rekap pergerakan dan posisi akhir stok barang.</p></div>
+            <button class="button button-secondary" id="printReport"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 18h10v3H7z"/><path d="M5 17H3v-6h18v6h-2"/></svg> Cetak Laporan</button>
+          </div>
+          <article class="panel filter-panel">
+            <form id="reportFilter">
+              <label class="form-group"><span>Tanggal Awal</span><input type="date" id="reportStart" required></label>
+              <label class="form-group"><span>Tanggal Akhir</span><input type="date" id="reportEnd" required></label>
+              <button class="button button-primary" type="submit">Tampilkan Laporan</button>
+            </form>
+          </article>
+          <article class="panel report-panel">
+            <div class="report-title"><div><h3>Laporan Persediaan Stok</h3><p id="reportPeriod">Periode -</p></div><span id="reportCount">0 data</span></div>
+            <div class="table-wrap">
+              <table class="report-table">
+                <thead><tr><th>Nama Barang</th><th>Kategori</th><th>Satuan</th><th>Stok Awal</th><th>Masuk</th><th>Pakai</th><th>Rusak</th><th>Adjustment</th><th>Stok Akhir</th><th>Stok Min.</th><th>Status</th></tr></thead>
+                <tbody id="reportTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="barangModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-header"><div><h3>Tambah Barang Baru</h3><p>Lengkapi informasi barang di bawah ini.</p></div><button class="icon-button" data-close-modal aria-label="Tutup">×</button></div>
+      <form id="barangForm">
+        <label class="form-group"><span>Nama Barang <b>*</b></span><input type="text" name="nama_barang" placeholder="Contoh: Kopi Arabika 250gr" required></label>
+        <div class="form-grid two-cols">
+          <label class="form-group"><span>Kategori <b>*</b></span><input type="text" name="kategori" placeholder="Contoh: Bahan Baku" required></label>
+          <label class="form-group"><span>Satuan <b>*</b></span><input type="text" name="satuan" placeholder="Pcs, Kg, Liter..." required></label>
+          <label class="form-group"><span>Stok Awal <b>*</b></span><input type="number" name="stok_awal" min="0" step="any" value="0" required></label>
+          <label class="form-group"><span>Stok Minimum <b>*</b></span><input type="number" name="stok_minimum" min="0" step="any" value="0" required></label>
+        </div>
+        <label class="form-group"><span>Harga Jual <b>*</b></span><input type="number" name="harga_jual" min="0" step="any" placeholder="Contoh: 25000" required></label>
+        <div class="modal-actions"><button class="button button-secondary" type="button" data-close-modal>Batal</button><button class="button button-primary" type="submit">Simpan Barang</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="editBarangModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-edit-modal></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div><h3>Edit Barang</h3><p>Perbarui informasi barang yang dipilih.</p></div>
+        <button class="icon-button" data-close-edit-modal aria-label="Tutup">×</button>
+      </div>
+      <form id="editBarangForm">
+        <input type="hidden" name="id_barang">
+        <label class="form-group"><span>Nama Barang <b>*</b></span><input type="text" name="nama_barang" required></label>
+        <div class="form-grid two-cols">
+          <label class="form-group"><span>Kategori <b>*</b></span><input type="text" name="kategori" required></label>
+          <label class="form-group"><span>Satuan <b>*</b></span><input type="text" name="satuan" required></label>
+          <label class="form-group"><span>Stok Awal <b>*</b></span><input type="number" name="stok_awal" min="0" step="any" required></label>
+          <label class="form-group"><span>Stok Minimum <b>*</b></span><input type="number" name="stok_minimum" min="0" step="any" required></label>
+        </div>
+        <label class="form-group"><span>Harga Jual <b>*</b></span><input type="number" name="harga_jual" min="0" step="any" required></label>
+        <label class="toggle-field">
+          <span><strong>Barang Aktif</strong><small>Barang aktif dapat digunakan pada transaksi stok.</small></span>
+          <input type="checkbox" name="aktif">
+          <i aria-hidden="true"></i>
+        </label>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-edit-modal>Batal</button>
+          <button class="button button-primary" type="submit">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div><p id="loadingText">Memuat data...</p></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
